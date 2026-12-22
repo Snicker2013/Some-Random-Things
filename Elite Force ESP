@@ -1,0 +1,231 @@
+local function _0x0(t)
+	local r = {}
+	for i = 1, #t do
+		r[i] = string.char(t[i])
+	end
+	return table.concat(r)
+end
+
+local _0x1 = game:GetService(_0x0({80,108,97,121,101,114,115}))
+local _0x2 = game:GetService(_0x0({87,111,114,107,115,112,97,99,101}))
+local _0x3 = game:GetService(_0x0({85,115,101,114,73,110,112,117,116,83,101,114,118,105,99,101}))
+
+local _0x4 = _0x1.LocalPlayer
+local _0x5 = _0x4:WaitForChild(_0x0({80,108,97,121,101,114,71,117,105}))
+local _0x6 = _0x2:WaitForChild(_0x0({78,80,67,115}))
+
+local _0x7 = _0x3.TouchEnabled and not _0x3.KeyboardEnabled
+local _0x8 = if _0x7 then _0x0({77,111,98,105,108,101}) else _0x0({80,67})
+print(_0x0({68,101,116,101,99,116,101,100,32,100,101,118,105,99,101,58}), _0x8)
+
+local _0x9 = Enum.KeyCode[_0x0({78})]
+local _0xA = _0x0({78,80,67,72,105,103,104,108,105,103,104,116})
+local _0xB = 8
+local _0xC = 0.8
+local _0xD = 0.7
+
+local _0xE = {
+	[_0x0({72,111,115,116,105,108,101})] = {
+		Fill = Color3.fromRGB(255, 0, 0),
+		Outline = Color3.fromRGB(255, 120, 120),
+	},
+	[_0x0({67,105,118,105,108,105,97,110})] = {
+		Fill = Color3.fromRGB(0, 85, 255),
+		Outline = Color3.fromRGB(135, 206, 255),
+	},
+}
+
+local _0xF = {
+	[true] = {
+		Text = _0x0({79,78}),
+		Background = Color3.fromRGB(92, 255, 89),
+		TextColor = Color3.fromRGB(77, 100, 0),
+	},
+	[false] = {
+		Text = _0x0({79,70,70}),
+		Background = Color3.fromRGB(255, 89, 89),
+		TextColor = Color3.fromRGB(100, 0, 0),
+	},
+}
+
+local _0x10 = true
+local _0x11: { [Model]: { RBXScriptConnection } } = {}
+local _0x12: TextButton? = nil
+
+local function _0x13()
+	if not _0x12 then
+		return
+	end
+
+	local s = _0xF[_0x10]
+	_0x12.Text = s.Text
+	_0x12.BackgroundColor3 = s.Background
+	_0x12.TextColor3 = s.TextColor
+end
+
+local function _0x14(m: Model)
+	local e = m:FindFirstChild(_0xA)
+	local s = _0xE[m.Name]
+
+	if _0x10 and s then
+		local h = if e and e:IsA(_0x0({72,105,103,104,108,105,103,104,116}))
+			then e
+			else Instance.new(_0x0({72,105,103,104,108,105,103,104,116}))
+
+		h.Name = _0xA
+		h.Adornee = m
+		h.FillColor = s.Fill
+		h.OutlineColor = s.Outline
+		h.FillTransparency = _0xC
+		h.OutlineTransparency = _0xD
+		h.DepthMode = Enum.HighlightDepthMode[_0x0({65,108,119,97,121,115,79,110,84,111,112})]
+		h.Parent = m
+	elseif e then
+		e:Destroy()
+	end
+end
+
+local function _0x15(st: boolean)
+	_0x10 = st
+	_0x13()
+	for m in pairs(_0x11) do
+		_0x14(m)
+	end
+end
+
+local function _0x16(m: Model)
+	local c = _0x11[m]
+	if c then
+		for _, cn in ipairs(c) do
+			cn:Disconnect()
+		end
+		_0x11[m] = nil
+	end
+end
+
+local function _0x17(m: Model)
+	if _0x11[m] then
+		return
+	end
+
+	local c: { RBXScriptConnection } = {}
+	_0x11[m] = c
+
+	table.insert(c, m:GetPropertyChangedSignal(_0x0({78,97,109,101})):Connect(function()
+		_0x14(m)
+	end))
+
+	table.insert(c, m.Destroying:Connect(function()
+		_0x16(m)
+	end))
+
+	_0x14(m)
+end
+
+for _, d in ipairs(_0x6:GetDescendants()) do
+	if d:IsA(_0x0({77,111,100,101,108})) and _0xE[d.Name] then
+		_0x17(d)
+	end
+end
+
+_0x6.DescendantAdded:Connect(function(d)
+	if d:IsA(_0x0({77,111,100,101,108})) and _0xE[d.Name] then
+		_0x17(d)
+	end
+end)
+
+_0x6.DescendantRemoving:Connect(function(d)
+	if d:IsA(_0x0({77,111,100,101,108})) and _0x11[d] then
+		_0x16(d)
+	end
+end)
+
+if _0x7 then
+	local g1 = Instance.new(_0x0({83,99,114,101,101,110,71,117,105}))
+	g1.Name = _0x0({78,80,67,72,105,103,104,108,105,103,104,116,84,111,103,103,108,101,71,117,105})
+	g1.ZIndexBehavior = Enum.ZIndexBehavior[_0x0({83,105,98,108,105,110,103})]
+	g1.ResetOnSpawn = false
+	g1.Parent = _0x5
+
+	local b1 = Instance.new(_0x0({84,101,120,116,66,117,116,116,111,110}))
+	b1.Name = _0x0({84,111,103,103,108,101,66,117,116,116,111,110})
+	b1.Position = UDim2.new(0.44386422634124756, 0, 0.41965973377227783, 0)
+	b1.Size = UDim2.new(0, 86, 0, 85)
+	b1.BorderSizePixel = 0
+	b1.BorderColor3 = Color3.fromRGB(0, 0, 0)
+	b1.TextSize = 14
+	b1.TextScaled = true
+	b1.TextWrapped = true
+	b1.FontFace = Font.new(_0x0({114,98,120,97,115,115,101,116,58,47,47,102,111,110,116,115,47,102,97,109,105,108,105,101,115,47,83,111,117,114,99,101,83,97,110,115,80,114,111,46,106,115,111,110}), Enum.FontWeight[_0x0({82,101,103,117,108,97,114})], Enum.FontStyle[_0x0({78,111,114,109,97,108})])
+	b1.AutoButtonColor = false
+	b1.Parent = g1
+
+	local g2 = Instance.new(_0x0({85,73,67,111,114,110,101,114}))
+	g2.CornerRadius = UDim.new(1, 0)
+	g2.Parent = b1
+
+	local g3 = Instance.new(_0x0({85,73,83,116,114,111,107,101}))
+	g3.ApplyStrokeMode = Enum.ApplyStrokeMode[_0x0({66,111,114,100,101,114})]
+	g3.Thickness = 3.6
+	g3.Parent = b1
+
+	_0x12 = b1
+	_0x13()
+
+	local dg = false
+	local dd = false
+	local di: InputObject? = nil
+	local ds: Vector3
+	local sp: UDim2
+
+	b1.InputBegan:Connect(function(ip)
+		if ip.UserInputType == Enum.UserInputType[_0x0({77,111,117,115,101,66,117,116,116,111,110,49})] or ip.UserInputType == Enum.UserInputType[_0x0({84,111,117,99,104})] then
+			dg = true
+			dd = false
+			di = ip
+			ds = ip.Position
+			sp = b1.Position
+		end
+	end)
+
+	_0x3.InputChanged:Connect(function(ip)
+		if not dg then
+			return
+		end
+
+		if ip == di or ip.UserInputType == Enum.UserInputType[_0x0({77,111,117,115,101,77,111,118,101,109,101,110,116})] then
+			local dl = ip.Position - ds
+			if dl.Magnitude > _0xB then
+				dd = true
+			end
+			if dd then
+				b1.Position = UDim2.new(
+					sp.X.Scale,
+					sp.X.Offset + dl.X,
+					sp.Y.Scale,
+					sp.Y.Offset + dl.Y
+				)
+			end
+		end
+	end)
+
+	_0x3.InputEnded:Connect(function(ip)
+		if dg and ip == di then
+			dg = false
+			di = nil
+			if not dd then
+				_0x15(not _0x10)
+			end
+		end
+	end)
+end
+
+_0x3.InputBegan:Connect(function(ip, pr)
+	if pr then
+		return
+	end
+
+	if ip.KeyCode == _0x9 then
+		_0x15(not _0x10)
+	end
+end)
