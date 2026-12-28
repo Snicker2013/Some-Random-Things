@@ -1,0 +1,113 @@
+local _0xA1=game
+local _0xB2=_0xA1.GetService
+local _0xC3=_0xB2(_0xA1,"\80\108\97\121\101\114\115")
+local _0xD4=_0xB2(_0xA1,"\82\117\110\83\101\114\118\105\99\101")
+local _0xE5=_0xB2(_0xA1,"\83\116\97\114\116\101\114\71\117\105")
+
+local _0xF6=18/100
+local _0x07=60/100
+local _0x18=1/2
+local _0x29=Color3.fromRGB(0xFF,0xFF,0)
+local _0x3A=Color3.fromRGB(0xFF,0xFF,0xAA)
+local _0x4B={}
+
+local function _0x5C(_0x6D)
+    pcall(function()
+        _0xE5:SetCore("\83\101\110\100\78\111\116\105\102\105\99\97\116\105\111\110",{
+            Title="\73\110\102\101\99\116\105\111\110\32\87\97\114\110\105\110\103",
+            Text=_0x6D.."\32\105\115\32\97\116\32\108\101\97\115\116\32\50\48\37\32\105\110\102\101\99\116\101\100\33",
+            Duration=0x5
+        })
+    end)
+end
+
+local function _0x7E(_0x8F)
+    local _0x90=_0x8F:FindFirstChild("\73\110\102\101\99\116\105\111\110\72\105\103\104\108\105\103\104\116")
+    if not _0x90 then
+        _0x90=Instance.new("\72\105\103\104\108\105\103\104\116")
+        _0x90.Name="\73\110\102\101\99\116\105\111\110\72\105\103\104\108\105\103\104\116"
+        _0x90.FillColor=_0x29
+        _0x90.OutlineColor=_0x3A
+        _0x90.FillTransparency=1/2
+        _0x90.OutlineTransparency=0
+        _0x90.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
+        _0x90.Adornee=_0x8F
+        _0x90.Parent=_0x8F
+    end
+    _0x90.Enabled=true
+end
+
+local function _0xA0(_0xB1)
+    local _0xC2=_0xB1:FindFirstChild("\73\110\102\101\99\116\105\111\110\72\105\103\104\108\105\103\104\116")
+    if _0xC2 then
+        _0xC2:Destroy()
+    end
+end
+
+local function _0xD3(_0xE4,_0xF5)
+    local _0x06=_0xF5:WaitForChild("\72\101\97\100",0xA)
+    if not _0x06 then return end
+    task.wait(1)
+    if _0xE4.Character~=_0xF5 then return end
+    local _,_0x17=_0x06.Color:ToHSV()
+    _0x4B[_0xE4]={
+        [1]=_0x06,
+        [2]=_0xF5,
+        [3]=_0x17,
+        [4]=false
+    }
+end
+
+local function _0x28(_0x39)
+    _0x39.CharacterAdded:Connect(function(_0x4A)
+        _0x4B[_0x39]=nil
+        _0xD3(_0x39,_0x4A)
+    end)
+    if _0x39.Character then
+        task.spawn(_0xD3,_0x39,_0x39.Character)
+    end
+end
+
+_0xC3.PlayerAdded:Connect(_0x28)
+
+_0xC3.PlayerRemoving:Connect(function(_0x5B)
+    _0x4B[_0x5B]=nil
+end)
+
+for _,_0x6C in _0xC3:GetPlayers() do
+    _0x28(_0x6C)
+end
+
+local _0x7D=0
+
+_0xD4.Heartbeat:Connect(function(_0x8E)
+    _0x7D+=_0x8E
+    if _0x7D<_0x18 then return end
+    _0x7D=0
+
+    for _0x9F,_0xA9 in _0x4B do
+        if not _0xA9[1].Parent then
+            _0x4B[_0x9F]=nil
+            continue
+        end
+
+        if _0xA9[3]>0 then
+            local _,_0xB9=_0xA9[1].Color:ToHSV()
+            local _0xC9=1-_0xB9/_0xA9[3]
+            local _0xD9=_0xC9/_0x07
+
+            if _0xD9>=_0xF6-0.01 then
+                if not _0xA9[4] then
+                    _0xA9[4]=true
+                    _0x5C(_0x9F.Name)
+                    _0x7E(_0xA9[2])
+                end
+            else
+                if _0xA9[4] then
+                    _0xA9[4]=false
+                    _0xA0(_0xA9[2])
+                end
+            end
+        end
+    end
+end)
